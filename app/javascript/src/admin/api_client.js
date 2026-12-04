@@ -32,6 +32,18 @@ export function createTournament(accessContext, tournament, contactId, callback)
     .catch(() => handleApiConnectionError(callback))
 }
 
+export function updateTournament(accessContext, id, data, callback) {
+  fetch(`/api/v1/admin/tournaments/${id}`, {
+    method: 'PATCH',
+    headers: buildHeaders(accessContext),
+    body: JSON.stringify({ tournament: data }),
+  })
+    .then((response) => {
+      handleApiResponse(response, callback)
+    })
+    .catch(() => handleApiConnectionError(callback))
+}
+
 export function deleteTournament(accessContext, id, callback) {
   fetch(`/api/v1/admin/tournaments/${id}`, {
     method: 'DELETE',

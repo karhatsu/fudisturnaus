@@ -110,7 +110,13 @@ const TournamentManagementPage = ({ official, titleIconLink, tournamentId }) => 
           <TournamentFields clubs={tournament.clubs} onSave={onSave} tournament={tournament} official={official} />
         </div>
         <TournamentVisibility onSave={onSave} tournament={tournament} />
-        <PremiumSection tournament={tournament} onSelectPremium={onSelectPremium} errors={premiumErrors} />
+        <PremiumSection
+          tournament={tournament}
+          onSelectPremium={onSelectPremium}
+          onPayDateSet={onPayDateSet}
+          errors={premiumErrors}
+          admin={!official}
+        />
         <Fields
           fields={tournament.fields}
           tournamentId={getTournamentId()}
@@ -184,6 +190,10 @@ const TournamentManagementPage = ({ official, titleIconLink, tournamentId }) => 
         setTournament((prev) => ({ ...prev, premium: enabled }))
       }
     })
+  }
+
+  const onPayDateSet = (date) => {
+    setTournament((prev) => ({ ...prev, premiumPayDate: date }))
   }
 
   const onClubSave = (data) => {

@@ -3,6 +3,7 @@ import { toTzDate } from '../util/date_util'
 import { pricePerTeam } from '../util/util'
 import Button from '../form/button'
 import { useParams } from 'react-router'
+import PremiumPayDate from './premium_pay_date'
 
 const cancelThresholdDays = 2
 
@@ -22,7 +23,7 @@ const resolveDateStatus = (tournament) => {
   return 'ongoing'
 }
 
-const PremiumSection = ({ tournament, onSelectPremium, errors }) => {
+const PremiumSection = ({ tournament, onSelectPremium, onPayDateSet, errors, admin }) => {
   const { accessKey: urlAccessKey } = useParams()
   const { accessKey, premium } = tournament
   const dateStatus = resolveDateStatus(tournament)
@@ -57,6 +58,7 @@ const PremiumSection = ({ tournament, onSelectPremium, errors }) => {
         {canTogglePremium && <div className="tournament-item">{togglePremium()}</div>}
         <div className="tournament-item">{description()}</div>
         {dateStatus !== 'upcoming' && premium && <div className="tournament-item">{invoice()}</div>}
+        {admin && <PremiumPayDate tournament={tournament} onPayDateSet={onPayDateSet} />}
       </div>
     </div>
   )

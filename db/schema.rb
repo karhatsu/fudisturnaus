@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_22_121655) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_132626) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_stat_statements"
@@ -172,6 +172,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_22_121655) do
     t.text "info"
     t.jsonb "dates", null: false
     t.boolean "premium"
+    t.date "premium_pay_date"
     t.index ["club_id"], name: "index_tournaments_on_club_id"
     t.index ["slug"], name: "index_tournaments_on_slug", unique: true
   end

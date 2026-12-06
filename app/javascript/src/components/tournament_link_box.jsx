@@ -1,8 +1,17 @@
 import { Link } from 'react-router'
 import { formatTournamentDates } from '../util/date_util'
 
-const TournamentLinkBox = ({ to, tournament, reloadDocument }) => {
-  const { cancelled, club, id, name, location, startDate, endDate, test } = tournament
+const resolveBadge = (tournament, isPublic) => {
+  const { cancelled, premium, premiumPayDate, test } = tournament
+  if (cancelled) return { level: 0, text: 'Peruttu' }
+  if (isPublic) return
+  if (test) return { level: 1, text: 'Testi' }
+  if (premiumPayDate) return { level: 2, text: 'Maksettu' }
+  if (premium) return { level: 1, text: 'Premium' }
+}
+
+const TournamentLinkBox = ({ to, tournament, reloadDocument, isPublic }) => {
+  const { club, id, name, location, startDate, endDate } = tournament
 
   const renderOrganizerLogo = () => {
     if (club && club.logoUrl) {
@@ -15,10 +24,9 @@ const TournamentLinkBox = ({ to, tournament, reloadDocument }) => {
   }
 
   const renderBadge = () => {
-    if (cancelled || test) {
-      const text = test ? 'Testi' : 'Peruttu'
-      const level = test ? 1 : 0
-      return <div className={`badge badge--${level}`}>{text}</div>
+    const badge = resolveBadge(tournament, isPublic)
+    if (badge) {
+      return <div className={`badge badge--${badge.level}`}>{badge.text}</div>
     }
   }
 

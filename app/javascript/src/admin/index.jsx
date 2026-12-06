@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import TournamentList from '../public/tournament_list'
-import { fetchTournaments } from '../public/api_client'
+import { fetchTournaments } from './api_client'
 import { fetchClubsWithoutLogo, fetchUnhandledContactCount } from './api_client'
 import AccessContext from '../util/access_context'
 
@@ -17,7 +17,7 @@ const AdminIndex = () => {
   const accessContext = useContext(AccessContext)
 
   useEffect(() => {
-    fetchTournaments({}, (err, data) => {
+    fetchTournaments(accessContext, (err, data) => {
       if (err) {
         setError(true)
       } else {

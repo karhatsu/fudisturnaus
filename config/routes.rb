@@ -34,7 +34,7 @@ Rails.application.routes.draw do
         resources :contacts, only: [:index, :show, :update]
         resources :clubs, only: [:index, :create, :update, :destroy]
         resources :unhandled_contacts, only: :index
-        resources :tournaments, only: [:create, :update, :destroy]
+        resources :tournaments, only: [:index, :create, :update, :destroy]
         resource :cache, only: :update
       end
     end

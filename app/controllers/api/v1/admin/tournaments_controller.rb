@@ -9,6 +9,10 @@ class Api::V1::Admin::TournamentsController < Api::V1::Admin::AdminBaseControlle
     end
   end
 
+  def index
+    @tournaments = Tournament.all.includes(:club).except(:order).order('start_date DESC, name')
+  end
+
   def update
     @tournament = Tournament.find params[:id]
     if @tournament.update tournament_update_params

@@ -27,6 +27,7 @@ const TournamentList = (props) => {
             to={buildLink(tournament)}
             tournament={tournament}
             reloadDocument={isPublic && tournament.premium}
+            isPublic={isPublic}
           />
         </div>
       )

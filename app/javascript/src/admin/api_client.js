@@ -20,6 +20,18 @@ export function loginToAdmin(username, password, callback) {
     .catch(() => handleApiConnectionError(callback))
 }
 
+export function fetchTournaments(accessContext, callback) {
+  fetch('/api/v1/admin/tournaments', {
+    headers: buildHeaders(accessContext),
+  })
+    .then((response) => response.json())
+    .then((json) => callback(null, json.tournaments))
+    .catch((err) => {
+      console.error(err)
+      callback(true)
+    })
+}
+
 export function createTournament(accessContext, tournament, contactId, callback) {
   fetch('/api/v1/admin/tournaments', {
     method: 'POST',

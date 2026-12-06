@@ -15,8 +15,17 @@ const sortByAscendingDate = (a, b) => {
 }
 
 const TournamentList = (props) => {
-  const { buildLink, search, setSearch, onlyPremium, setOnlyPremium, title, tournaments, tournamentsError, isPublic } =
-    props
+  const {
+    buildLink,
+    search,
+    setSearch,
+    onlyPremium,
+    toggleOnlyPremium,
+    title,
+    tournaments,
+    tournamentsError,
+    isPublic,
+  } = props
 
   const renderTournament = useCallback(
     (tournament) => {
@@ -113,10 +122,10 @@ const TournamentList = (props) => {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        {!!setOnlyPremium && (
+        {!!toggleOnlyPremium && (
           <div className="form__field form__field--long">
             <div className="label">Vain premium</div>
-            <input type="checkbox" checked={onlyPremium} onChange={(e) => setOnlyPremium(e.target.checked)} />
+            <input type="checkbox" checked={onlyPremium} onChange={toggleOnlyPremium} />
           </div>
         )}
       </div>
